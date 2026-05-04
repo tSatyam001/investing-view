@@ -22,7 +22,7 @@ const TradingViewScreener = () => {
 
   return (
     <section className="mb-8">
-      <h2 className="text-lg font-semibold text-slate-100 mb-3">Full Stock Screener</h2>
+      <h2 className="text-lg font-semibold text-foreground mb-3">Full Stock Screener</h2>
       <div className="bg-slate-900 rounded-xl border border-slate-800 shadow-lg p-4 overflow-x-auto">
         <div ref={containerRef} className="tradingview-widget-container min-w-[900px]" />
       </div>

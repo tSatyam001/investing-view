@@ -3,7 +3,7 @@ import astronaut from "@/assets/astronaut-vehicle.png";
 
 const HeroSection = () => {
   return (
-    <section className="relative min-h-[100vh] flex items-center overflow-hidden">
+    <section className="theme-dark relative min-h-[100vh] flex items-center overflow-hidden bg-background">
       {/* Background Image */}
       <div 
         className="absolute inset-0 bg-cover bg-center bg-no-repeat"

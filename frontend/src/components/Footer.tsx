@@ -1,5 +1,8 @@
 import { Monitor, Moon, SunMedium, Zap } from 'lucide-react';
+import { useTheme } from 'next-themes';
 import { Link } from 'react-router-dom';
+
+import { cn } from '@/lib/utils';
 
 const productLinks = [
   { label: 'IPO', to: '/ipo' },
@@ -13,13 +16,14 @@ const productLinks = [
 const teamItems = ['About us', 'Support'];
 
 const themeItems = [
-  { label: 'Light', icon: SunMedium },
-  { label: 'Dark', icon: Moon },
-  { label: 'Auto', icon: Monitor },
+  { label: 'Light', value: 'light', icon: SunMedium },
+  { label: 'Dark', value: 'dark', icon: Moon },
+  { label: 'Auto', value: 'system', icon: Monitor },
 ];
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
+  const { theme, setTheme } = useTheme();
 
   return (
     <footer className="relative border-t border-border bg-[linear-gradient(180deg,hsl(var(--card))_0%,hsl(var(--background))_100%)] text-foreground">
@@ -105,11 +109,25 @@ const Footer = () => {
               Theme
             </h4>
             <div className="mt-6 space-y-4">
-              {themeItems.map(({ label, icon: Icon }) => (
-                <div key={label} className="flex items-center gap-3 text-[1.05rem] text-muted-foreground">
-                  <Icon className="h-5 w-5 text-muted-foreground" />
+              {themeItems.map(({ label, value, icon: Icon }) => (
+                <button
+                  key={value}
+                  type="button"
+                  aria-pressed={theme === value}
+                  onClick={() => setTheme(value)}
+                  className={cn(
+                    'flex items-center gap-3 text-[1.05rem] text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-4 focus-visible:ring-offset-background',
+                    theme === value && 'font-semibold text-foreground',
+                  )}
+                >
+                  <Icon
+                    className={cn(
+                      'h-5 w-5 text-muted-foreground transition-colors',
+                      theme === value && 'text-primary',
+                    )}
+                  />
                   <span>{label}</span>
-                </div>
+                </button>
               ))}
             </div>
           </div>
